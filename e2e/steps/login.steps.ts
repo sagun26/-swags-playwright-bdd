@@ -17,3 +17,7 @@ Then('user should see the products page',async({page})=>{
       await expect(page.getByText('Products')).toBeVisible();
 
 });
+Then('user should see an error message', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await expect(loginPage.errorMessage).toBeVisible();
+});
