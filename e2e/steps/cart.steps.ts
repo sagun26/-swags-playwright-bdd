@@ -18,5 +18,19 @@ When('user adds {string} to the cart', async ({ page }, productName) => {
 
 Then('cart should show {int} item', async ({ page }, count) => {
   const cartPage = new CartPage(page);
-  await expect(cartPage.cartBadge).toHaveText(count.toString());
+  if (count === 0) {
+    await expect(cartPage.cartBadge).toHaveCount(0);
+  } else {
+    await expect(cartPage.cartBadge).toHaveText(count.toString());
+  }
+});
+
+Given('user has added the {string} to the cart', async ({ page }, productName) => {
+  const cartPage = new CartPage(page);
+  await cartPage.addProductToCart(productName);
+});
+
+When('user removes the {string} from the cart', async ({ page }, productName) => {
+  const cartPage = new CartPage(page);
+  await cartPage.removeProductFromCart();
 });
