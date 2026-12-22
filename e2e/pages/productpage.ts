@@ -22,7 +22,8 @@ async filter(){
 }
 async logout() {
   await this.menuBtn.click();
-  await this.logoutLink.click();
+await this.logoutLink.waitFor({ state: 'visible' });
+await this.logoutLink.click();
 }
 
 }
