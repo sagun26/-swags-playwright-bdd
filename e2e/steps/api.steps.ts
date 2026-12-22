@@ -18,3 +18,14 @@ Then('response should contain name {string}', async ({}, name) => {
     const body = await response.json();
   expect(body.name).toBe(name);
 });
+When('user sends a POST request to create a post with a title {string}', async ({ request }, title) => {
+  response = await request.post('https://jsonplaceholder.typicode.com/posts', {
+    data: { title: title, body: 'my first post body', userId: 1 }
+  });
+});
+
+Then('response should contain title {string}', async ({}, title) => {
+  const body = await response.json();
+  expect(body.title).toBe(title);
+  console.log(body);
+});
